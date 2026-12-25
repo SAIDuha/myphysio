@@ -1,0 +1,10 @@
+{% extends "amine.html" %}{% set onglet = '/exercices' %}{% block titre %}Exercices, MyPhysio{% endblock %}
+{% block script %}<script defer src="{{ url_for('static', filename='js/exercices.js', v=version) }}"></script>{% endblock %}
+{% block contenu %}
+<div class="tete"><h1 id="titre">{{ 'Pour ' ~ p.prenom if p else 'Vos exercices' }}</h1><label class="nv" for="q">Chercher un mouvement</label><input class="champ" id="q" type="search" placeholder="Chercher un mouvement" autocomplete="off"></div>
+<div class="filtres vues3" id="zones2"></div>
+<main class="corps"><div class="exos"><div class="silhouette" id="silhouette"><div class="fig" id="fig"></div></div><div class="cadres" id="cadres"></div></div>
+<p id="vide" hidden style="font-size:22px;font-weight:700">{% if donnees.exos %}Aucun mouvement trouvé{% else %}Aucun exercice validé pour l'instant. Commencez par « À valider ».{% endif %}</p></main>
+<footer class="pied"><div class="pages" id="pages"><button class="btn vide" id="avant">Avant</button><span id="page"></span><button class="btn vide" id="apres">Après</button></div>{% if p %}<button class="btn" id="accrocher" disabled>Choisissez</button>{% else %}<div class="rep">{% if reste %}<a class="btn" href="/validation">À valider&nbsp;<span style="font-weight:500">{{ reste }}</span></a>{% endif %}<a class="btn vide {{ 'grand' if reste }}" style="min-height:60px" href="/atelier">Créer un exercice</a></div>{% endif %}</footer>
+<script type="application/json" id="donnees">{{ donnees|tojson }}</script>
+{% endblock %}

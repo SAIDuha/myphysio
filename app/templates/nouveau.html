@@ -1,0 +1,13 @@
+{% extends "amine.html" %}{% set onglet = '/patients' %}{% block titre %}Nouveau patient{% endblock %}
+{% block scene %}<div class="scene coin" id="apercu" style="--w:min(40vw,70vh);right:4vw" data-piece data-anime data-bh="{{ {"vue":"cote","a":{"s":[195,65],"h":[195,150],"fa":[200,278],"fb":[188,278],"m":[204,139]},"b":{"s":[195,65],"h":[195,150],"fa":[200,278],"fb":[188,278],"m":[253,22]}}|tojson|forceescape }}"></div>{% endblock %}
+{% block script %}<script defer src="{{ url_for('static', filename='js/nouveau.js', v=version) }}"></script>{% endblock %}
+{% block contenu %}
+<main class="corps" style="display:grid"><form class="bloc" method="post" id="f"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<h1>Nouveau patient</h1>
+<div><label class="l" for="p">Son prénom</label><input class="champ" id="p" name="prenom" maxlength="60" required autocomplete="off" value="{{ request.form.get('prenom','') }}"></div>
+<fieldset style="border:0;padding:0;margin:0"><legend class="l">Sa langue</legend><div class="choix"><label><input type="radio" name="langue" value="fr" {{ 'checked' if not p or p.langue != 'de' }}><span>Français</span></label><label><input type="radio" name="langue" value="de" {{ 'checked' if p and p.langue == 'de' }}><span>Allemand</span></label></div></fieldset>
+<fieldset style="border:0;padding:0;margin:0"><legend class="l">Quelle ambiance pour sa page ?</legend><div class="choix"><label><input type="radio" name="ambiance" value="f" required {{ 'checked' if p and p.ambiance == 'f' }}><span>Salon rose, une femme</span></label><label><input type="radio" name="ambiance" value="h" {{ 'checked' if p and p.ambiance == 'h' }}><span>Salon vert, un homme</span></label></div></fieldset>
+<label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" name="accord" value="oui" required style="flex:none;width:26px;height:26px;margin:0;accent-color:var(--encre)"><span>Le patient est d'accord pour recevoir ses exercices et m'envoyer ses ressentis.</span></label>
+</form></main>
+<footer class="pied"><button class="btn" form="f">Choisir ses exercices</button></footer>
+{% endblock %}

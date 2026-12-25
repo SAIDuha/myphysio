@@ -1,0 +1,22 @@
+# Pour un serveur à vous. Pour de vrais patients, l'hébergeur doit être certifié HDS.
+services:
+  base:
+    image: postgres:17
+    restart: unless-stopped
+    environment: {POSTGRES_USER: myphysio, POSTGRES_DB: myphysio, POSTGRES_PASSWORD: "${BASE_MOT_DE_PASSE:?a remplir dans .env}"}
+    volumes: ["base:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U myphysio"], interval: 5s, retries: 12}
+  appli:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment: {DATABASE_URL: "postgresql://myphysio:${BASE_MOT_DE_PASSE}@base:5432/myphysio", NOMBRE_PROXYS: "1"}
+    depends_on: {base: {condition: service_healthy}}
+  https:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from "${DOMAINE:?a remplir dans .env}" --to appli:8000
+    ports: ["80:80", "443:443"]
+    volumes: ["certificats:/data"]
+    depends_on: [appli]
+volumes: {base: {}, certificats: {}}

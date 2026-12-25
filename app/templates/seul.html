@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block page %}
+<div class="piece">{% block scene %}{% endblock %}
+{% for m in get_flashed_messages() %}<p class="message" role="alert" style="margin-top:20px">{{ m }}</p>{% endfor %}
+{% block contenu %}{% endblock %}</div>
+{% endblock %}

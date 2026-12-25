@@ -1,0 +1,12 @@
+{% extends "seul.html" %}{% block titre %}Connexion, MyPhysio{% endblock %}
+{% block scene %}<div class="scene coin" style="--w:min(46vw,76vh);right:5vw" data-piece data-sofa data-anime data-bh="{{ {"vue":"cote","a":{"s":[195,65],"h":[195,150],"fa":[200,278],"fb":[188,278],"m":[204,139]},"b":{"s":[195,65],"h":[195,150],"fa":[200,278],"fb":[188,278],"m":[253,22]}}|tojson|forceescape }}"></div>{% endblock %}
+{% block contenu %}
+<div class="corps" style="display:grid;align-content:center">
+<h1 style="font-size:clamp(56px,9vw,104px);margin-bottom:28px">MyPhysio</h1>
+<form class="bloc" method="post" style="width:min(400px,100%);gap:12px">
+<input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="suite" value="{{ request.values.get('suite','') }}">
+<div><label class="l" for="e">Adresse e-mail</label><input class="champ" id="e" name="email" type="email" autocomplete="username" required value="{{ request.form.get('email','') }}"></div>
+<div><label class="l" for="m">Mot de passe</label><input class="champ" id="m" name="mot_de_passe" type="password" autocomplete="current-password" required></div>
+<button class="btn">Entrer</button>
+</form></div><div class="pied" style="min-height:var(--sol)"><a class="txt" href="/confidentialite">Vie privée</a></div>
+{% endblock %}

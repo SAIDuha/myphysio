@@ -1,0 +1,11 @@
+{% extends "amine.html" %}{% set onglet = '/patients' %}{% block titre %}QR code de {{ p.prenom }}{% endblock %}
+{% block script %}<script defer src="{{ url_for('static', filename='js/qr.js', v=version) }}"></script>{% endblock %}
+{% block contenu %}
+{% set de = p.langue == 'de' %}
+<main class="corps"><div class="vue-qr" data-relie="/patients/{{ p.id }}/relie.json"><div class="qr" role="img" aria-label="QR code pour {{ p.prenom }}">{{ svg|safe }}</div>
+<div><h1 id="t" style="font-size:clamp(38px,5vw,60px)">{{ p.prenom }}, {{ 'bitte scannen' if de else 'scannez' }}{% if wa %} {{ 'und senden' if de else 'et envoyez' }}{% endif %}</h1>
+<p style="font-size:20px">{% if wa %}{{ 'WhatsApp öffnet sich mit einer fertigen Nachricht. Ihre Übungen kommen als Antwort.' if de else "WhatsApp s'ouvre avec un message déjà écrit. Vos exercices arrivent en réponse." }}{% else %}{{ 'Ihre Übungen öffnen sich auf dem Handy.' if de else 'Vos exercices s\'ouvrent sur votre téléphone.' }}{% endif %}</p>
+<p>Code <b>{{ code }}</b>, valable 48 heures, une seule fois.</p>
+</div></div></main>
+<footer class="pied"><a class="btn" href="/patients/{{ p.id }}">C'est fait</a></footer>
+{% endblock %}

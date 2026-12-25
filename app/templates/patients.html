@@ -1,0 +1,9 @@
+{% extends "amine.html" %}{% set onglet = '/patients' %}{% block titre %}Patients, MyPhysio{% endblock %}
+{% block script %}<script defer src="{{ url_for('static', filename='js/patients.js', v=version) }}"></script>{% endblock %}
+{% block contenu %}
+<div class="tete"><h1 id="titre">Vos patients</h1><label class="nv" for="q">Chercher un patient</label><input class="champ" id="q" type="search" placeholder="Chercher un patient" autocomplete="off"></div>
+<div class="filtres" id="filtres"></div><div class="lettres" id="lettres"></div>
+<main class="corps"><div class="rangs" id="rangs"></div><p id="vide" hidden style="font-size:22px;font-weight:700;margin-top:16px">Aucun patient trouvé</p></main>
+<footer class="pied"><div class="pages" id="pages"><button class="btn vide" id="avant">Avant</button><span id="page"></span><button class="btn vide" id="apres">Après</button></div><a class="btn" href="/patients/nouveau">Nouveau<span class="grand">&nbsp;patient</span></a></footer>
+<script type="application/json" id="donnees">{{ donnees|tojson }}</script>
+{% endblock %}

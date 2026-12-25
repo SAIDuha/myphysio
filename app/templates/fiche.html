@@ -1,0 +1,10 @@
+{% extends "amine.html" %}{% set onglet = '/patients' %}{% block titre %}{{ p.prenom }}, MyPhysio{% endblock %}
+{% block scene %}{% if mvt %}<div class="scene coin aussi" style="--w:min(42vw,74vh);right:3vw" data-piece data-anime data-ambiance="{{ p.ambiance }}" data-bh="{{ mvt|tojson|forceescape }}"></div>{% endif %}{% endblock %}
+{% block contenu %}
+<main class="corps duo"><div style="display:flex;flex-direction:column;justify-content:center;gap:26px">
+<div><h1 style="font-size:clamp(44px,6vw,76px)">{{ titre }}</h1><p style="margin-top:16px;font-size:21px;max-width:30em">{{ phrase }}</p></div>
+{% if p.programme_le %}<div class="jours">{% for j in jours %}<div><i class="{{ '' if j.fond else 'non' if j.texte else 'avant' }}"{% if j.fond %} style="background:{{ j.fond }}"{% endif %}></i>{{ j.jour }}<b>{{ j.texte }}</b></div>{% endfor %}</div>{% endif %}
+<div style="display:flex;gap:8px 26px;flex-wrap:wrap">{% if p.lignes %}<a class="txt" href="/patients/{{ p.id }}/qr">{{ 'Nouveau QR code' if p.relie_le else 'Montrer le QR code' }}</a>{% endif %}<a class="txt" href="/patients/{{ p.id }}/reglages">Rendez-vous et réglages</a></div>
+</div></main>
+<footer class="pied"><a class="btn" href="/patients/{{ p.id }}/programme">{{ 'Ajuster le programme' if p.lignes else 'Choisir ses exercices' }}</a></footer>
+{% endblock %}

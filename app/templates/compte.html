@@ -1,0 +1,12 @@
+{% extends "amine.html" %}{% set onglet = '/compte' %}{% block titre %}Compte{% endblock %}
+{% block contenu %}
+<main class="corps"><div class="compte">
+<form method="post"><h2>{{ 'Changer le code rapide' if u.code else 'Choisissez un code rapide' }}</h2><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="quoi" value="code"><p>Il rouvre l'application après 15 minutes sans y toucher.</p>
+<div class="deux"><div><label class="l" for="c">Code à 6 chiffres</label><input class="champ" id="c" name="code" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required></div><div><label class="l" for="a1">Mot de passe actuel</label><input class="champ" id="a1" name="actuel" type="password" autocomplete="current-password" required></div></div><div><button class="btn">Enregistrer le code</button></div></form>
+<form method="post"><h2>Changer le mot de passe</h2><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="quoi" value="mdp"><p>12 caractères au moins.</p>
+<div class="deux"><div><label class="l" for="n">Nouveau</label><input class="champ" id="n" name="nouveau" type="password" minlength="12" autocomplete="new-password" required></div><div><label class="l" for="a2">Mot de passe actuel</label><input class="champ" id="a2" name="actuel" type="password" autocomplete="current-password" required></div></div><div><button class="btn">Changer le mot de passe</button></div></form>
+<div><h2>Sur votre téléphone</h2><p id="installe">Ouvrez cette page avec Safari ou Chrome, touchez le menu Partager, puis « Sur l'écran d'accueil ».</p><button class="btn creme" id="installer" hidden style="margin-top:10px">Installer l'application</button></div>
+<div><h2>État</h2><p>Exercices validés : <b>{{ n.get('valide', 0) }}</b>, à relire : <b>{{ n.get('brouillon', 0) }}</b>.</p><a class="btn creme" style="margin-top:10px" href="/whatsapp">{{ 'WhatsApp' if wa else 'Brancher WhatsApp' }}</a></div>
+</div></main>
+<footer class="pied"><form method="post" action="/verrouiller"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn">Verrouiller</button></form><form method="post" action="/sortir"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="txt">Se déconnecter</button></form></footer>
+{% endblock %}

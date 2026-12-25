@@ -1,0 +1,14 @@
+{% extends "amine.html" %}{% set onglet = '/compte' %}{% block titre %}WhatsApp, MyPhysio{% endblock %}
+{% block contenu %}
+<div class="tete"><h1>Brancher WhatsApp</h1></div>
+<main class="corps"><div class="compte" style="align-content:start;padding-top:10px">
+<div><h2>1. Les réglages</h2><p>Remplissez-les chez l'hébergeur, puis redémarrez.</p>
+<div style="margin-top:8px">{% for n, ok in reglages %}<div class="ligne" style="padding:7px 0;font-size:16px"><span style="overflow-wrap:anywhere;min-width:0">{{ n }}</span><span class="tag {{ 'bien' if ok else 'rien' }}" style="font-size:15px;padding:4px 10px">{{ 'Rempli' if ok else 'Manque' }}</span></div>{% endfor %}</div></div>
+<div style="display:grid;gap:20px;align-content:start"><div><h2>2. L'adresse à donner à Meta</h2><label for="u" class="l" style="font-weight:500">URL de rappel, dans Configuration. Abonnez-vous ensuite à « messages ».</label><input class="champ" id="u" readonly value="{{ adresse }}" style="font-size:16px;height:48px"><label for="mv" style="display:block;margin:8px 0 6px">Jeton de vérification</label><input class="champ" id="mv" readonly value="{{ mot }}" style="font-size:16px;height:48px"></div>
+<form method="post" id="f"><h2>3. Vérifier et activer</h2><input type="hidden" name="csrf" value="{{ csrf() }}"><label for="p">Code PIN du numéro, 6 chiffres. Il ne sert qu'à la première activation, gardez-le.</label><input class="champ" id="p" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" style="max-width:200px"></form>
+{% if resultats %}<div role="status">{% for ok, t in resultats %}<p style="padding:8px 14px;margin-bottom:6px;border-radius:10px;font-weight:600;color:var(--encre);background:{{ 'var(--menthe)' if ok else 'var(--safran)' }}">{{ t }}</p>{% endfor %}</div>{% endif %}
+{% if refus %}<p style="padding:8px 14px;border-radius:10px;font-weight:600;background:var(--safran)">Dernier envoi refusé : {{ refus }}</p>{% endif %}
+<p>{% if dernier %}Dernier message reçu le <b>{{ dernier }}</b>.{% else %}Aucun message reçu pour l'instant.{% endif %}</p></div>
+</div></main>
+<footer class="pied"><button class="btn" form="f">Vérifier et activer</button><a class="txt" href="/compte">Compte</a></footer>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "amine.html" %}{% set onglet = '/patients' %}{% block titre %}Programme de {{ p.prenom }}{% endblock %}
+{% block script %}<script defer src="{{ url_for('static', filename='js/programme.js', v=version) }}"></script>{% endblock %}
+{% block contenu %}
+<div class="tete"><h1 style="flex:1 1 auto">{{ p.prenom }} repart avec</h1><a class="txt" id="plus" href="/exercices?pour={{ p.id }}">Ajouter un exercice</a></div>
+<div class="filtres" id="rythme" role="group" aria-label="À quel rythme">{% for k, n in rythmes.items() %}<button class="puce" data-r="{{ k }}">{{ n }}</button>{% endfor %}</div>
+<main class="corps"><div class="prog" id="prog"></div></main>
+<footer class="pied"><div class="pages" id="pages" hidden><button class="btn vide" id="avant">Avant</button><span id="page"></span><button class="btn vide" id="apres">Après</button></div><button class="btn" id="donner">Donner à {{ p.prenom }}</button></footer>
+<script type="application/json" id="donnees">{{ donnees|tojson }}</script>
+{% endblock %}

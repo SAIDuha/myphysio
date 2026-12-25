@@ -1,0 +1,30 @@
+# Render lit ce fichier et crée l'application et sa base tout seul (New, Blueprint).
+# Version gratuite, pour les essais avec de faux patients.
+databases:
+  - name: myphysio-base
+    plan: free
+    region: frankfurt
+    ipAllowList: []   # la base n'est joignable que par l'application
+
+services:
+  - type: web
+    name: myphysio
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python gerer.py installer && gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 60
+    healthCheckPath: /sante
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: myphysio-base
+          property: connectionString
+      - key: CLE_SECRETE
+        generateValue: true
+      - key: CLE_EMPREINTES
+        generateValue: true
+      - key: AMINE_EMAIL
+        sync: false
+      - key: AMINE_MOT_DE_PASSE
+        sync: false

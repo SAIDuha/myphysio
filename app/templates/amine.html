@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block attributs %} data-csrf="{{ csrf() }}"{% endblock %}
+{% block page %}
+<div class="piece">
+{% block scene %}{% endblock %}
+<nav class="nav" aria-label="Menu"><a class="marque" href="/">MyPhysio</a>
+{% for u, n in (('/', "Aujourd'hui"), ('/patients', 'Patients'), ('/exercices', 'Exercices'), ('/compte', 'Compte')) %}<a href="{{ u }}"{% if onglet == u %} aria-current="page"{% endif %}>{{ n }}</a>{% endfor %}</nav>
+{% for m in get_flashed_messages() %}<p class="message" role="status">{{ m }}</p>{% endfor %}
+{% block contenu %}{% endblock %}
+</div>
+{% endblock %}

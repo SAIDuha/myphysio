@@ -1,0 +1,9 @@
+{% extends "seul.html" %}{% block titre %}MyPhysio{% endblock %}
+{% block contenu %}
+<div class="centre"><form method="post" style="display:grid;gap:16px;width:min(340px,100%)">
+<input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="suite" value="{{ request.values.get('suite','') }}">
+<h1>Re-bonjour Amine</h1><label for="c">Votre code à 6 chiffres</label>
+<input class="champ" id="c" name="code" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" autofocus required style="text-align:center;font-size:32px;letter-spacing:.3em">
+<button class="btn">Ouvrir</button></form></div>
+<div class="pied"><form method="post" action="/sortir"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="txt">Se connecter avec le mot de passe</button></form></div>
+{% endblock %}

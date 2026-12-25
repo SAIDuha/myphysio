@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block titre %}Vie privée, Datenschutz{% endblock %}
+{% macro v(x, n) %}{% if x %}{{ x }}{% else %}<mark>[{{ n }} à compléter]</mark>{% endif %}{% endmacro %}
+{% block page %}<main class="texte"><h1>Vos données sur MyPhysio</h1>
+<h2>Qui est responsable</h2><p>{{ v(e.nom, 'nom du cabinet') }}, {{ v(e.adresse, 'adresse') }}. Pour toute question : {{ v(e.contact, 'contact') }}.{% if e.dpo %} Protection des données : {{ e.dpo }}.{% endif %}</p>
+<h2>Ce qui est enregistré</h2><p>Votre prénom, votre langue, votre prochain rendez-vous, vos exercices et vos réponses (facile, difficile, douloureux). Votre numéro de téléphone n'est pas enregistré, seulement une empreinte qui permet de vous reconnaître. Aucune photo, aucune vidéo.</p>
+<h2>Pourquoi</h2><p>Pour vous montrer vos exercices et préparer le rendez-vous suivant, avec votre accord. Vous pouvez le retirer à tout moment auprès d'Amine.</p>
+<h2>WhatsApp</h2><p>WhatsApp sert seulement à vous envoyer un lien. Vos exercices et vos douleurs n'y sont jamais écrits. WhatsApp, un service de Meta, traite votre numéro et vos messages selon ses propres règles. Vous pouvez demander un accès sans WhatsApp.</p>
+<h2>Combien de temps, et où</h2><p>Vos données restent le temps de votre suivi. Elles sont hébergées chez {{ v(e.hebergeur, 'hébergeur') }}.</p>
+<h2 id="suppression">Faire supprimer vos données</h2><p>Demandez-le à {{ v(e.contact, 'contact') }} ou à Amine pendant un rendez-vous. Votre fiche, vos exercices, vos réponses et vos liens sont alors effacés pour de bon.</p>
+<h2>Vos droits</h2><p>Vous pouvez voir, corriger, récupérer ou faire effacer vos données. Vous pouvez aussi saisir la CNIL en France, ou l'autorité de protection des données de votre Land en Allemagne.</p>
+<div lang="de"><h1>Ihre Daten bei MyPhysio</h1>
+<h2>Verantwortlich</h2><p>{{ v(e.nom, 'nom du cabinet') }}, {{ v(e.adresse, 'adresse') }}. Kontakt: {{ v(e.contact, 'contact') }}.{% if e.dpo %} Datenschutz: {{ e.dpo }}.{% endif %}</p>
+<h2>Was gespeichert wird</h2><p>Ihr Vorname, Ihre Sprache, Ihr nächster Termin, Ihre Übungen und Ihre Antworten (leicht, anstrengend, schmerzhaft). Ihre Telefonnummer wird nicht gespeichert, nur ein Prüfwert zur Wiedererkennung. Keine Fotos, keine Videos.</p>
+<h2>Wozu</h2><p>Um Ihnen Ihre Übungen zu zeigen und den nächsten Termin vorzubereiten, mit Ihrer Einwilligung. Sie können sie jederzeit bei Amine widerrufen.</p>
+<h2>WhatsApp</h2><p>WhatsApp dient nur dazu, Ihnen einen Link zu senden. Übungen und Schmerzen stehen dort nie. WhatsApp, ein Dienst von Meta, verarbeitet Ihre Nummer und Ihre Nachrichten nach eigenen Regeln. Sie können einen Zugang ohne WhatsApp verlangen.</p>
+<h2>Wie lange und wo</h2><p>Ihre Daten bleiben für die Dauer der Behandlung gespeichert, bei {{ v(e.hebergeur, 'hébergeur') }}.</p>
+<h2>Daten löschen lassen</h2><p>Schreiben Sie an {{ v(e.contact, 'contact') }} oder sagen Sie es Amine beim Termin. Ihre Akte, Ihre Übungen, Ihre Antworten und Ihre Links werden dann endgültig gelöscht.</p>
+<h2>Ihre Rechte</h2><p>Sie können Ihre Daten einsehen, berichtigen, erhalten oder löschen lassen und sich bei der CNIL oder der Datenschutzbehörde Ihres Bundeslandes beschweren.</p></div></main>{% endblock %}

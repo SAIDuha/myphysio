@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ langue|default('fr') }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block titre %}MyPhysio{% endblock %}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="{{ couleur|default('#F5A9B8') }}">
+<link rel="manifest" href="{{ manifeste|default('/manifest.webmanifest') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='icones/180.png', v=version) }}">
+<link rel="icon" href="{{ url_for('static', filename='icones/192.png', v=version) }}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyPhysio">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/amine.css', v=version) }}">
+<script defer src="{{ url_for('static', filename='js/bonhomme.js', v=version) }}"></script>
+<script defer src="{{ url_for('static', filename='js/commun.js', v=version) }}"></script>
+{% block script %}{% endblock %}
+</head>
+<body class="{% block classe %}{% endblock %}"{% block attributs %}{% endblock %}>
+{% block page %}{% endblock %}
+</body>
+</html>
