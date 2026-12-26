@@ -50,7 +50,7 @@ def _meta(methode, chemin, **k):
         e = d.get("error", {}) if isinstance(d, dict) else {}
         n = e.get("code")
         clair = {190: "Le jeton n'est pas bon ou a expiré. Refaites un jeton permanent.", 10: "Le jeton n'a pas les bonnes permissions.", 200: "Le jeton n'a pas les bonnes permissions.",
-                 100: "Un identifiant n'est pas bon, ou l'utilisateur système n'a pas accès à ce compte.", 133005: "Ce code PIN n'est pas celui du numéro.",
+                 100: "Un identifiant n'est pas bon, ou l'utilisateur système n'est pas Admin de ce compte.", 133005: "Ce code PIN n'est pas celui du numéro.",
                  133016: "Trop d'essais d'activation. Meta bloque pendant 72 heures.", 133006: "Le numéro doit d'abord être vérifié par SMS ou appel."}.get(n, str(e.get("message", "Erreur inconnue"))[:200])
         return None, f"{clair} (code Meta {n})"
     return d, None
@@ -132,8 +132,8 @@ def envoie(numero, identifiant, texte):
         except ValueError:
             e = {}
         journal.error("WhatsApp a refusé un envoi : statut %s, code %s, type %s", r.status_code, e.get("code"), e.get("type"))
-        clair = {131030: "ajoutez le numéro du destinataire chez Meta (numéro d'essai)", 190: "le jeton n'est pas bon ou a expiré", 131042: "problème de paiement"}
-        note(f"WhatsApp refuse : {clair.get(e.get('code'), 'erreur')} (code {e.get('code')})"[:60 + 40])
+        clair = {10: "le jeton n'a pas le droit de répondre, refaites-le avec un utilisateur système Admin", 131030: "ajoutez le numéro du destinataire chez Meta (numéro d'essai)", 190: "le jeton n'est pas bon ou a expiré", 131042: "problème de paiement"}
+        note(f"WhatsApp refuse : {clair.get(e.get('code'), 'erreur')} (code {e.get('code')})"[:120])
         db().commit()
         return False
     return True

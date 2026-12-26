@@ -27,7 +27,7 @@ Dans le service myphysio, **Environment**, ajoutez :
 | `WHATSAPP_JETON` | le jeton (voir dessous) |
 | `WHATSAPP_SECRET_APP` | App settings, Basic, **App secret** |
 
-Le jeton : **Generate access token** dans API Setup va le plus vite, mais il est temporaire. Pour un jeton qui dure : Business Settings, **System users**, **Add+**, **Assign Assets** (l'application avec **Manage app**, le compte WhatsApp avec **Manage WhatsApp Business accounts**), puis **Generate token** avec `whatsapp_business_messaging` et `whatsapp_business_management`.
+Le jeton : **Generate access token** dans API Setup va le plus vite, mais il est temporaire. Pour un jeton qui dure : Business Settings, **System users**, **Add+** avec le rôle **Admin** (avec Employé, Meta refuse les réponses), **Assign Assets** (l'application avec **Manage app**, le compte WhatsApp avec **Manage WhatsApp Business accounts**), puis **Generate token** avec `whatsapp_business_messaging` et `whatsapp_business_management`.
 
 ## 4. Brancher
 

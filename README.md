@@ -42,3 +42,7 @@ Voir `GUIDE-WHATSAPP.md`. Avant le branchement, le QR code ouvre directement la 
 `app/mouvements.py` : les 150 mouvements. `app/static/js/bonhomme.js` : le dessin. `app/amine.py`, `app/patient.py` : les pages. `app/whatsapp.py` : WhatsApp. `app/modeles.py`, `app/outils.py` : données et sécurité.
 
 Tests : `pip install -r requirements-tests.txt` puis `pytest`. Une nouvelle colonne dans la base demande une migration. Police Gabarito : licence dans `app/static/fonts`.
+
+## Les vidéos des exercices
+
+Posez `nom.mp4` et `nom.jpg` dans `app/static/video`, puis ajoutez une ligne dans `app/films.py`. Sans vidéo, le dessin animé reste affiché.

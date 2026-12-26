@@ -5,6 +5,7 @@ from flask import Blueprint, abort, current_app, jsonify, redirect, render_templ
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
+from .films import film
 from .modeles import Seance, maintenant
 from .mouvements import VERSIONS
 from .outils import adresse_ip, db, essai, note, nouveau_lien, patient_du_code, patient_du_jeton
@@ -27,7 +28,7 @@ def programme(p):
         if x.statut == "brouillon":
             continue
         details = [VERSIONS[k] for k in (l.cote, l.version) if k]
-        r.append(dict(id=x.id, nom=dict(fr=x.nom_fr, de=x.nom_de), consigne=dict(fr=x.consigne_fr, de=x.consigne_de), mouvement=x.mouvement,
+        r.append(dict(id=x.id, nom=dict(fr=x.nom_fr, de=x.nom_de), consigne=dict(fr=x.consigne_fr, de=x.consigne_de), mouvement=x.mouvement, film=film(x, l.version, l.cote),
                       series=l.series, fois=l.fois, tenu=5 if l.version == "tenu" else x.tenu, cote=l.cote, version=l.version,
                       details=dict(fr=", ".join(d[0] for d in details), de=", ".join(d[1] for d in details))))
     return r
@@ -39,7 +40,7 @@ def page(jeton):
     if p is None:
         return render_template("lien_fini.html"), 404
     return render_template("patient.html", p=p, jeton=jeton, donnees=dict(
-        prenom=p.prenom, langue=p.langue, ambiance=p.ambiance, exercices=programme(p), rythme=p.rythme, envoi=url_for("patient.ressenti", jeton=jeton)))
+        prenom=p.prenom, langue=p.langue, ambiance=p.ambiance, exercices=programme(p), rythme=p.rythme, version=current_app.config["VERSION"], envoi=url_for("patient.ressenti", jeton=jeton)))
 
 
 @patient.get("/p/<jeton>/manifest.webmanifest")

@@ -402,3 +402,19 @@ def test_render(monkeypatch, tmp_path):
     for i in range(16):
         x = r.test_client().post("/entrer/ABC-234", base_url="https://myphysio.onrender.com", headers={"CF-Connecting-IP": f"203.0.113.{i}"})
         assert x.status_code == 404
+
+
+def test_video(a, amine):
+    """La vidéo part avec le bon geste, jamais avec une version que la vidéo ne montre pas."""
+    import os
+    from app.films import FILMS, film
+    with base(a) as s:
+        toutes = {x.cle: x for x in s.scalars(select(Exercice))}
+        for cle, nom in FILMS.items():
+            for ext in ("mp4", "jpg"):
+                assert os.path.exists(os.path.join(a.static_folder, "video", f"{nom}.{ext}"))
+            x = toutes[cle]
+            assert film(x) == film(x, "lent") == nom and film(x, "facile") is None and film(x, "tenu") is None and film(x, "", "gauche") is None
+            x.mouvement = {**x.mouvement, "ga": -1}
+            assert film(x) is None
+            s.rollback()

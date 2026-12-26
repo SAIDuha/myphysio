@@ -2,7 +2,7 @@
 {% block contenu %}
 <div class="tete"><h1>{{ faits }} relus sur {{ total }}</h1><a class="txt" href="/atelier">Créer<span class="grand">&nbsp;un exercice</span></a></div>
 <div class="filtres">{% for z, n in zones %}{% if n %}<a class="puce {{ 'on' if z == zone }}" href="/validation?zone={{ z|urlencode }}">{{ z }} <span>{{ n }}</span></a>{% endif %}{% endfor %}</div>
-<main class="corps">{% if x %}<div class="valid"><div class="toile"><div data-anime data-bh="{{ x.mouvement|tojson|forceescape }}" data-ambiance="{{ 'h' if x.id % 2 else 'f' }}"></div></div>
+<main class="corps">{% if x %}<div class="valid">{% if film %}<video class="filmv" src="/static/video/{{ film }}.mp4?v={{ config.VERSION }}" poster="/static/video/{{ film }}.jpg?v={{ config.VERSION }}" autoplay loop muted playsinline aria-label="{{ x.nom_fr }}"></video>{% else %}<div class="toile"><div data-anime data-bh="{{ x.mouvement|tojson|forceescape }}" data-ambiance="{{ 'h' if x.id % 2 else 'f' }}"></div></div>{% endif %}
 <div style="display:grid;gap:12px"><h2 style="font-size:clamp(30px,4vw,44px)">{{ x.nom_fr }}</h2><p style="font-size:20px">{{ x.consigne_fr }}</p>
 <p lang="de"><b>{{ x.nom_de }}</b><br>{{ x.consigne_de }}</p><p>{{ x.series }} × {{ x.fois }}{% if x.tenu %}, tenir {{ x.tenu }} secondes{% endif %}</p>
 <a class="txt" href="/atelier/{{ x.id }}">Corriger le dessin ou le texte</a></div></div>

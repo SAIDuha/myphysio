@@ -10,6 +10,7 @@ from flask import Blueprint, abort, current_app, flash, jsonify, redirect, rende
 from sqlalchemy import delete, func, select
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from .films import film
 from .modeles import Exercice, Identite, Journal, Lien, Ligne, MessageRecu, Patient, Seance, Utilisateur, maintenant
 from .mouvements import VERSIONS, ZONES, versions_possibles
 from .outils import (JOURS, RYTHMES, adresse_ip, aujourdhui, bilan, bornes_du_jour, db, en_local, en_utc, essai, note, nouveau_code, oublie_essais)
@@ -379,7 +380,7 @@ def validation():
     n = dict(s.execute(select(Exercice.zone, func.count()).where(Exercice.statut == "brouillon").group_by(Exercice.zone)).all())
     total, faits = s.scalar(select(func.count()).select_from(Exercice)), s.scalar(select(func.count()).where(Exercice.statut != "brouillon"))
     masques = s.scalars(select(Exercice).where(Exercice.statut == "masque").order_by(Exercice.id)).all() if x is None else []
-    return render_template("validation.html", x=x, zones=[(z, n.get(z, 0)) for z in ZONES], zone=zone, total=total, faits=faits, masques=masques)
+    return render_template("validation.html", x=x, zones=[(z, n.get(z, 0)) for z in ZONES], zone=zone, total=total, faits=faits, masques=masques, film=film(x) if x else None)
 
 
 @amine.post("/exercices/<int:xid>/avis")
