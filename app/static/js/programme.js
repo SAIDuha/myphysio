@@ -13,12 +13,12 @@
     const taille = large ? parLigne * Math.max(1, Math.floor(dispo / 410)) : Math.max(2, Math.floor((dispo + 12) / 160)), n = Math.max(1, Math.ceil(L.length / taille));
     page = Math.max(0, Math.min(page, n - 1));
     $('prog').replaceChildren(...L.slice(page * taille, (page + 1) * taille).map((x) => {
-      const fig = cree('div', {});
+      const fig = cree('div', {}, x.p && cree('img', { src: '/static/video/' + x.p + '-v.jpg', alt: '' }));
       const c = cree('section', { class: 'cadre' }, cree('div', { class: 'toile', style: 'background:' + FONDS[L.indexOf(x) % 6] }, fig),
         cree('div', { class: 'haut' }, cree('h2', {}, x.n), cree('button', { class: 'txt', 'aria-label': 'Retirer ' + x.n, clic: () => { L = L.filter((y) => y !== x); sale = true; dessine(); } }, 'Retirer')),
         cree('div', { class: 'pas' }, pas(x, 's', 10, ['série', 'séries']), pas(x, 'f', 60, ['fois', 'fois'])),
         cree('div', { class: 'selects' }, x.u && choix(x, 'cote', [['', 'Les 2 côtés'], ['droite', 'Côté droit'], ['gauche', 'Côté gauche']], 'Côté'), choix(x, 'version', x.v.map((v) => [v, D.versions[v]]), 'Version')));
-      Bonhomme.pose(fig, x.m, { ambiance: D.ambiance });
+      if (!x.p) Bonhomme.pose(fig, x.m, { ambiance: D.ambiance });
       return c;
     }));
     document.querySelectorAll('#rythme button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === rythme)));

@@ -31,6 +31,7 @@ def a(tmp_path, _env):
 
 @pytest.fixture(autouse=True)
 def _env(monkeypatch):
+    monkeypatch.setattr("app.films.VIDEO_SEULEMENT", False)
     for k, v in dict(DATABASE_URL="sqlite://", CLE_SECRETE="s" * 40, CLE_EMPREINTES="e" * 40, ADRESSE="https://exemple.fr").items():
         monkeypatch.setenv(k, v)
 
@@ -411,10 +412,29 @@ def test_video(a, amine):
     with base(a) as s:
         toutes = {x.cle: x for x in s.scalars(select(Exercice))}
         for cle, nom in FILMS.items():
-            for ext in ("mp4", "jpg"):
-                assert os.path.exists(os.path.join(a.static_folder, "video", f"{nom}.{ext}"))
+            for ext in (".mp4", ".jpg", "-v.jpg"):
+                assert os.path.exists(os.path.join(a.static_folder, "video", f"{nom}{ext}"))
             x = toutes[cle]
             assert film(x) == film(x, "lent") == nom and film(x, "facile") is None and film(x, "tenu") is None and film(x, "", "gauche") is None
             x.mouvement = {**x.mouvement, "ga": -1}
             assert film(x) is None
             s.rollback()
+
+
+def test_seulement_les_videos(a, amine, monkeypatch):
+    """Sans vidéo, l'exercice sort de l'appli et des programmes ; il revient, à valider, quand sa vidéo arrive."""
+    from app import films
+    from app.modeles import Ligne
+    pid, _, ids = donne(a, amine)
+    monkeypatch.setattr(films, "VIDEO_SEULEMENT", True)
+    installe(a)
+    with base(a) as s:
+        assert {x.cle for x in s.scalars(select(Exercice).where(Exercice.statut != "retire"))} == set(films.FILMS)
+        assert not s.scalars(select(Ligne).where(Ligne.exercice_id.in_(ids))).all()
+    assert f"sur {len(films.FILMS)}" in amine.get("/validation").text
+    assert amine.post(f"/patients/{pid}/programme", js=dict(rythme="tous", lignes=[dict(id=ids[0], s=3, f=10)])).status_code == 400
+    amine.post(f"/exercices/{ids[0]}/avis", dict(avis="souvent"))
+    monkeypatch.setitem(films.FILMS, M[0]["zone"] + "/" + M[0]["nom_fr"], "squat")
+    installe(a)
+    with base(a) as s:
+        assert s.scalar(select(Exercice.statut).where(Exercice.cle == M[0]["zone"] + "/" + M[0]["nom_fr"])) == "brouillon"

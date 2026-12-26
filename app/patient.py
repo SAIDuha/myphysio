@@ -25,7 +25,7 @@ def programme(p):
     r = []
     for l in p.lignes:
         x = l.exercice
-        if x.statut == "brouillon":
+        if x.statut in ("brouillon", "retire"):
             continue
         details = [VERSIONS[k] for k in (l.cote, l.version) if k]
         r.append(dict(id=x.id, nom=dict(fr=x.nom_fr, de=x.nom_de), consigne=dict(fr=x.consigne_fr, de=x.consigne_de), mouvement=x.mouvement, film=film(x, l.version, l.cote),
@@ -47,7 +47,7 @@ def page(jeton):
 def manifeste(jeton):
     p = _patient(jeton)
     nom = "MyPhysio"
-    return _manifeste(nom, url_for("patient.page", jeton=jeton), "#0F5B4A" if p.ambiance == "h" else "#F5A9B8")
+    return _manifeste(nom, url_for("patient.page", jeton=jeton), "#E1C0B7")
 
 
 @patient.post("/p/<jeton>/ressenti")
@@ -98,7 +98,7 @@ def _manifeste(nom, debut, couleur):
 
 @patient.get("/manifest.webmanifest")
 def manifeste_amine():
-    return _manifeste("MyPhysio", "/", "#F5A9B8")
+    return _manifeste("MyPhysio", "/", "#E1C0B7")
 
 
 @patient.get("/sw.js")

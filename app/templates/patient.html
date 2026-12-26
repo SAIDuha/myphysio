@@ -1,4 +1,4 @@
-{% set langue = p.langue %}{% set couleur = '#0F5B4A' if p.ambiance == 'h' else '#F5A9B8' %}{% set manifeste = '/p/' ~ jeton ~ '/manifest.webmanifest' %}{% extends "base.html" %}
+{% set langue = p.langue %}{% set couleur = '#E1C0B7' %}{% set manifeste = '/p/' ~ jeton ~ '/manifest.webmanifest' %}{% extends "base.html" %}
 {% block titre %}MyPhysio{% endblock %}
 {% block script %}<script defer src="{{ url_for('static', filename='js/patient.js', v=version) }}"></script>{% endblock %}
 {% block classe %}{{ 'h' if p.ambiance == 'h' }}{% endblock %}

@@ -1,5 +1,5 @@
 {% extends "amine.html" %}{% set onglet = '/patients' %}{% block titre %}{{ p.prenom }}, MyPhysio{% endblock %}
-{% block scene %}{% if mvt %}<div class="scene coin aussi" style="--w:min(42vw,74vh);right:3vw" data-piece data-anime data-ambiance="{{ p.ambiance }}" data-bh="{{ mvt|tojson|forceescape }}"></div>{% endif %}{% endblock %}
+{% block scene %}<div class="chambre aussi" style="background-image:url('{{ url_for('static', filename='img/piece.jpg', v=version) }}')"></div>{% endblock %}
 {% block contenu %}
 <main class="corps duo"><div style="display:flex;flex-direction:column;justify-content:center;gap:26px">
 <div><h1 style="font-size:clamp(44px,6vw,76px)">{{ titre }}</h1><p style="margin-top:16px;font-size:21px;max-width:30em">{{ phrase }}</p></div>

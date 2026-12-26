@@ -144,9 +144,10 @@ def cree_app(**reglages):
 
 def installe(app):
     """Crée les tables et ajoute les mouvements qui manquent. Peut être relancé sans risque."""
-    from sqlalchemy import select
+    from sqlalchemy import delete, select
 
-    from .modeles import Exercice
+    from . import films
+    from .modeles import Exercice, Ligne
     from .mouvements import M
     Base.metadata.create_all(app.extensions["moteur"])
     with app.extensions["sessions"]() as s:
@@ -155,4 +156,12 @@ def installe(app):
             cle = m["zone"] + "/" + m["nom_fr"]
             if cle not in deja:
                 s.add(Exercice(cle=cle, statut="brouillon", **m))
+        s.flush()
+        for x in s.scalars(select(Exercice)):
+            garde = x.cle in films.FILMS or not films.VIDEO_SEULEMENT
+            if garde and x.statut == "retire":
+                x.statut = "brouillon"
+            elif not garde and x.statut != "retire":
+                x.statut = "retire"
+                s.execute(delete(Ligne).where(Ligne.exercice_id == x.id))
         s.commit()

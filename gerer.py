@@ -1,5 +1,5 @@
 """Commandes d'administration :
-    python gerer.py installer            crée les tables, les 150 mouvements et le compte d'Amine
+    python gerer.py installer            crée les tables, les exercices et le compte d'Amine
     python gerer.py compte EMAIL         crée un compte ou change son mot de passe
     python gerer.py cles                 affiche deux clés à copier dans les réglages
 """

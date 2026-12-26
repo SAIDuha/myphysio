@@ -10,6 +10,7 @@ from flask import Blueprint, abort, current_app, flash, jsonify, redirect, rende
 from sqlalchemy import delete, func, select
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from . import films
 from .films import film
 from .modeles import Exercice, Identite, Journal, Lien, Ligne, MessageRecu, Patient, Seance, Utilisateur, maintenant
 from .mouvements import VERSIONS, ZONES, versions_possibles
@@ -282,7 +283,7 @@ def reglages(pid):
 
 # ------------------------------------------------------------ programme
 def _exo(x):
-    return dict(id=x.id, z=x.zone, n=x.nom_fr, m=x.mouvement, s=x.series, f=x.fois, u=x.un_cote, v=[v for v in versions_possibles(x.un_cote, x.tenu, x.elastique, x.charge) if v not in ("droite", "gauche")], t=x.tenu, o=x.souvent)
+    return dict(id=x.id, z=x.zone, n=x.nom_fr, m=x.mouvement, p=film(x), s=x.series, f=x.fois, u=x.un_cote, v=[v for v in versions_possibles(x.un_cote, x.tenu, x.elastique, x.charge) if v not in ("droite", "gauche") and not (film(x) and v in ("facile", "tenu"))], t=x.tenu, o=x.souvent)
 
 
 @amine.route("/patients/<int:pid>/programme", methods=["GET", "POST"])
@@ -297,7 +298,7 @@ def programme(pid):
         deja, propres = {l.exercice_id for l in p.lignes}, []
         for i, l in enumerate(lignes):
             x = s.get(Exercice, l.get("id")) if isinstance(l, dict) and isinstance(l.get("id"), int) else None
-            if x is None or (x.statut != "valide" and x.id not in deja) or x.statut == "brouillon":
+            if x is None or (x.statut != "valide" and x.id not in deja) or x.statut in ("brouillon", "retire"):
                 abort(400, "exercice non validé")
             ns, nf, cote, version = l.get("s"), l.get("f"), l.get("cote", ""), l.get("version", "")
             ok = isinstance(ns, int) and isinstance(nf, int) and 1 <= ns <= 10 and 1 <= nf <= 60
@@ -362,7 +363,7 @@ def exercices():
     p = _un(pour) if pour else None
     xs = db().scalars(select(Exercice).where(Exercice.statut == "valide").order_by(Exercice.souvent.desc(), Exercice.id)).all()
     reste = db().scalar(select(func.count()).where(Exercice.statut == "brouillon"))
-    return render_template("exercices.html", p=p, reste=reste, donnees=dict(
+    return render_template("exercices.html", p=p, reste=reste, seulement=films.VIDEO_SEULEMENT, donnees=dict(
         exos=[_exo(x) for x in xs], zones=ZONES, pour=pour, ambiance=p.ambiance if p else "f", deja=[l.exercice_id for l in p.lignes] if p else [],
         programme=url_for("amine.programme", pid=pour) if pour else None))
 
@@ -378,16 +379,16 @@ def validation():
     apres = request.args.get("apres", 0, type=int)
     x = s.scalar(q.where(Exercice.id > apres).limit(1)) or s.scalar(q.limit(1))
     n = dict(s.execute(select(Exercice.zone, func.count()).where(Exercice.statut == "brouillon").group_by(Exercice.zone)).all())
-    total, faits = s.scalar(select(func.count()).select_from(Exercice)), s.scalar(select(func.count()).where(Exercice.statut != "brouillon"))
+    total, faits = s.scalar(select(func.count()).where(Exercice.statut != "retire")), s.scalar(select(func.count()).where(Exercice.statut.in_(("valide", "masque"))))
     masques = s.scalars(select(Exercice).where(Exercice.statut == "masque").order_by(Exercice.id)).all() if x is None else []
-    return render_template("validation.html", x=x, zones=[(z, n.get(z, 0)) for z in ZONES], zone=zone, total=total, faits=faits, masques=masques, film=film(x) if x else None)
+    return render_template("validation.html", x=x, zones=[(z, n.get(z, 0)) for z in ZONES], zone=zone, total=total, faits=faits, masques=masques, seulement=films.VIDEO_SEULEMENT, film=film(x) if x else None)
 
 
 @amine.post("/exercices/<int:xid>/avis")
 @connecte
 def avis_exercice(xid):
     x, a = db().get(Exercice, xid), request.form.get("avis")
-    if x is None or a not in ("souvent", "parfois", "jamais", "relire"):
+    if x is None or x.statut == "retire" or a not in ("souvent", "parfois", "jamais", "relire"):
         abort(400)
     if a == "relire":  # un exercice masqué revient dans la pile à relire
         if x.statut == "masque":

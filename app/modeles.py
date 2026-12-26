@@ -59,7 +59,7 @@ class Exercice(Base):
     un_cote: Mapped[bool] = mapped_column(Boolean, default=False)
     elastique: Mapped[bool] = mapped_column(Boolean, default=False)
     charge: Mapped[bool] = mapped_column(Boolean, default=False)
-    # brouillon : à relire ; valide : peut être donné ; masque : Amine ne le donne jamais
+    # brouillon : à relire ; valide : peut être donné ; masque : Amine ne le donne jamais ; retire : pas encore de vidéo
     statut: Mapped[str] = mapped_column(String(10), default="brouillon", index=True)
     souvent: Mapped[bool] = mapped_column(Boolean, default=False)
     valide_le: Mapped[datetime | None] = mapped_column(DateTime)

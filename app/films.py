@@ -6,7 +6,11 @@ from .mouvements import M
 
 FILMS = {
     "Genou/Squat": "squat",
+    "Hanche/Pont fessier": "pont",
 }
+# Oui : l'appli ne montre que les exercices qui ont une vidéo. Les autres sont mis de côté, pas effacés :
+# ajouter une vidéo ci-dessus suffit pour que l'exercice revienne, à valider par Amine.
+VIDEO_SEULEMENT = True
 _ORIGINE = {m["zone"] + "/" + m["nom_fr"]: m["mouvement"] for m in M}
 
 
