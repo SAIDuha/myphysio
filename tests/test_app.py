@@ -134,7 +134,7 @@ def test_installation_repetable(a, _env):
 
 def test_pages_fermees_sans_connexion(a, _env):
     c = Client(a)
-    for u in ("/", "/patients", "/patients/1", "/patients/1/qr", "/patients/1/programme", "/patients/1/reglages", "/patients/nouveau", "/exercices", "/validation", "/atelier", "/compte"):
+    for u in ("/", "/patients", "/patients/1", "/patients/1/qr", "/patients/1/programme", "/patients/1/reglages", "/patients/nouveau", "/exercices", "/validation", "/atelier", "/admin", "/admin/compte"):
         assert c.get(u).status_code == 302 and "/connexion" in c.get(u).location, u
     assert c.get("/patients/1/relie.json").status_code == 401
 
@@ -142,7 +142,7 @@ def test_pages_fermees_sans_connexion(a, _env):
 def test_toutes_les_pages(a, amine):
     pid, _, ids = donne(a, amine)
     for u in ("/", "/patients", f"/patients/{pid}", f"/patients/{pid}/reglages", f"/patients/{pid}/programme", f"/patients/{pid}/qr", "/patients/nouveau", "/exercices", f"/exercices?pour={pid}", "/validation", "/atelier", f"/atelier/{ids[0]}",
-              "/compte", "/confidentialite", "/hors-ligne", "/sw.js", "/manifest.webmanifest", "/sante"):
+              "/admin/compte", "/confidentialite", "/hors-ligne", "/sw.js", "/manifest.webmanifest", "/sante"):
         assert amine.get(u).status_code == 200, u
 
 
@@ -175,7 +175,7 @@ def test_changer_le_mot_de_passe_deconnecte_les_autres(a, amine):
     autre = Client(a)
     autre.post("/connexion", dict(email="amine@exemple.fr", mot_de_passe="motdepasse-long"))
     assert autre.get("/").status_code == 200
-    amine.post("/compte", dict(quoi="mdp", actuel="motdepasse-long", nouveau="un-autre-bien-long"))
+    amine.post("/admin/compte", dict(quoi="mdp", actuel="motdepasse-long", nouveau="un-autre-bien-long"))
     assert amine.get("/").status_code == 200 and autre.get("/").status_code == 302
 
 
@@ -356,19 +356,19 @@ def test_brancher_whatsapp(a, amine, monkeypatch):
                 return dict(error=dict(code=etat["erreur"], message="x")) if etat["erreur"] else dict(display_phone_number=etat["numero"], verified_name="MyPhysio", status=etat["status"], success=True)
         return R()
     monkeypatch.setattr(w.requests, "request", request)
-    assert "code PIN de 6 chiffres, notez-le" in amine.post("/whatsapp", dict(pin="")).text and [x[1] for x in appels] == ["42", "77/subscribed_apps"]
-    t = amine.post("/whatsapp", dict(pin="123456")).text
+    assert "code PIN de 6 chiffres, notez-le" in amine.post("/admin", dict(pin="")).text and [x[1] for x in appels] == ["42", "77/subscribed_apps"]
+    t = amine.post("/admin", dict(pin="123456")).text
     assert "Réception des messages activée" in t and [x[1] for x in appels[-3:]] == ["42", "42/register", "77/subscribed_apps"]
     assert appels[-2][2] == dict(messaging_product="whatsapp", pin="123456")
     etat["status"] = "CONNECTED"
-    amine.post("/whatsapp", dict(pin=""))
+    amine.post("/admin", dict(pin=""))
     assert [x[1] for x in appels[-2:]] == ["42", "77/subscribed_apps"]
     etat["numero"] = "+33 6 00"
-    assert "ne correspond pas" in amine.post("/whatsapp").text
+    assert "ne correspond pas" in amine.post("/admin").text
     etat["erreur"] = 190
-    assert "permanent" in amine.post("/whatsapp").text
+    assert "permanent" in amine.post("/admin").text
     a.config["WA_COMPTE"] = ""
-    assert "WHATSAPP_COMPTE_ID" in amine.post("/whatsapp").text
+    assert "WHATSAPP_COMPTE_ID" in amine.post("/admin").text
 
 
 def test_plus_de_demonstration(a, amine):
@@ -388,7 +388,7 @@ def test_destinataire_pas_autorise(a, amine, monkeypatch):
             return dict(error=dict(code=131030))
     monkeypatch.setattr(w.requests, "post", lambda *x, **k: R())
     assert whatsapp(a, code).status_code == 200
-    assert "ajoutez le numéro du destinataire" in amine.get("/whatsapp").text.replace("&#39;", "'")
+    assert "ajoutez le numéro du destinataire" in amine.get("/admin").text.replace("&#39;", "'")
 
 
 def test_render(monkeypatch, tmp_path):
@@ -438,3 +438,15 @@ def test_seulement_les_videos(a, amine, monkeypatch):
     installe(a)
     with base(a) as s:
         assert s.scalar(select(Exercice.statut).where(Exercice.cle == M[0]["zone"] + "/" + M[0]["nom_fr"])) == "brouillon"
+
+
+def test_amine_ne_voit_que_l_essentiel(a, amine):
+    """WhatsApp et les réglages techniques ne sont que sur /admin, et /admin demande la connexion."""
+    for u in ("/", "/patients", "/exercices"):
+        t = amine.get(u).text
+        assert "/admin" not in t and "WhatsApp" not in t and "confidentialite" not in t
+    assert "Brancher WhatsApp" in amine.get("/admin").text or "WhatsApp" in amine.get("/admin").text
+    assert a.test_client().get("/whatsapp").status_code == 404 and a.test_client().get("/compte").status_code == 404
+    r = a.test_client().get("/admin", base_url="https://exemple.fr")
+    assert r.status_code == 302 and "/connexion" in r.location and "suite=/admin" in r.location.replace("%2F", "/")
+    assert "confidentialite" not in a.test_client().get("/connexion", base_url="https://exemple.fr").text

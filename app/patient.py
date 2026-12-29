@@ -115,6 +115,7 @@ def hors_ligne():
 
 
 @patient.get("/suppression")
+# aucune page n'y renvoie pour l'instant : Meta demande cette adresse pour garder l'application publiée
 @patient.get("/confidentialite")
 def confidentialite():
     c = current_app.config

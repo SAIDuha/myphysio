@@ -1,4 +1,4 @@
-{% extends "amine.html" %}{% set onglet = '/compte' %}{% block titre %}WhatsApp, MyPhysio{% endblock %}
+{% extends "amine.html" %}{% set onglet = '/admin' %}{% block titre %}WhatsApp, MyPhysio{% endblock %}
 {% block contenu %}
 <div class="tete"><h1>{{ 'WhatsApp' if complet else 'Brancher WhatsApp' }}</h1></div>
 <main class="corps"><div class="compte" style="align-content:start;padding-top:8px">
@@ -9,5 +9,5 @@
 {% if refus %}<p class="res" style="margin-top:12px">Dernier envoi refusé : {{ refus }}</p>{% endif %}
 <p style="margin-top:12px">{% if dernier %}Dernier message reçu le <b>{{ dernier }}</b>.{% else %}Aucun message reçu pour l'instant.{% endif %}</p></div>
 </div></main>
-<footer class="pied"><form method="post" id="f" style="display:flex;align-items:center;gap:10px"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn">Vérifier et activer</button><label for="p" class="grand">Code PIN, la première fois</label><input class="champ" id="p" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Code PIN" aria-label="Code PIN, seulement la première fois" autocomplete="off" style="width:120px;height:50px;font-size:17px"></form><a class="txt grand" href="/compte">Compte</a></footer>
+<footer class="pied"><form method="post" id="f" style="display:flex;align-items:center;gap:10px"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn">Vérifier et activer</button><label for="p" class="grand">Code PIN, la première fois</label><input class="champ" id="p" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Code PIN" aria-label="Code PIN, seulement la première fois" autocomplete="off" style="width:120px;height:50px;font-size:17px"></form></footer>
 {% endblock %}

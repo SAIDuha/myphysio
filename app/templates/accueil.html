@@ -4,6 +4,6 @@
 <div class="tete"><h1>{% if liste|length > 1 %}Vos {{ liste|length }} patients{% elif liste %}Votre patient{% else %}Personne aujourd'hui{% endif %}</h1></div>
 <main class="corps duo"><div class="rangs" style="grid-template-columns:1fr;grid-auto-rows:68px">
 {% for p in liste %}<a class="rang" href="/patients/{{ p.id }}"><span class="h">{{ p.heure }}</span><b>{{ p.nom }} <small>{{ p.langue }}</small></b><span class="tag {{ p.etat }}">{{ p.texte }}</span></a>
-{% else %}<p style="font-size:21px;max-width:26em">{% if total %}Les rendez-vous du jour s'affichent ici. Vous les notez dans les réglages de chaque patient.{% else %}Commencez par valider quelques exercices, puis créez votre premier patient.{% endif %}</p>{% endfor %}</div></main>
-<footer class="pied"><a class="btn" href="/patients/nouveau">Nouveau patient</a></footer>
+{% else %}<p style="font-size:21px;max-width:26em">{% if total %}Vos rendez-vous du jour s'affichent ici.{% else %}Créez votre premier patient.{% endif %}</p>{% endfor %}</div></main>
+<footer class="pied"><a class="btn" href="/patients/nouveau">Nouveau patient</a><form method="post" action="/sortir"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="txt">Se déconnecter</button></form></footer>
 {% endblock %}

@@ -35,7 +35,8 @@ Voir `GUIDE-WHATSAPP.md`. Avant le branchement, le QR code ouvre directement la 
 - Les liens durent 90 jours et se prolongent à chaque visite. Les codes durent 48 heures et servent une fois.
 - L'application se verrouille après 15 minutes sans y toucher.
 - Il n'y a pas encore de double authentification, de rappels automatiques ni de comptes pour plusieurs kinés.
-- La page Vie privée est un modèle à faire relire, en France et en Allemagne.
+- La page Vie privée est un modèle à faire relire, en France et en Allemagne. Elle n'est liée nulle part pour l'instant : il faudra remettre le lien. Son adresse, `/confidentialite`, reste ouverte car Meta la demande.
+- La partie technique (WhatsApp, mot de passe, code rapide) est sur `/admin`.
 
 ## Pour le développeur
 

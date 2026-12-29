@@ -68,7 +68,7 @@ def connexion():
             session.clear()
             session.permanent = True
             session.update(qui=u.id, v=u.version, vu=time.time())
-            return redirect(suite if u.code else url_for("amine.compte"))
+            return redirect(suite)
         flash("L'adresse ou le mot de passe n'est pas bon.")
         return render_template("connexion.html"), 401
     return redirect(url_for("amine.accueil")) if moi() else render_template("connexion.html")
@@ -113,7 +113,7 @@ def sortir():
     return redirect(url_for("amine.connexion"))
 
 
-@amine.route("/compte", methods=["GET", "POST"])
+@amine.route("/admin/compte", methods=["GET", "POST"])
 @connecte
 def compte():
     u, s = moi(), db()
@@ -143,7 +143,7 @@ def compte():
                 flash("Votre mot de passe est changé. Les autres appareils sont déconnectés.")
         return redirect(url_for("amine.compte"))
     n = dict(s.execute(select(Exercice.statut, func.count()).group_by(Exercice.statut)).all())
-    return render_template("compte.html", u=u, wa=configure(), n=n)
+    return render_template("compte.html", u=u, n=n)
 
 
 # ------------------------------------------------------------ patients
@@ -491,7 +491,8 @@ def atelier(xid=None):
 
 
 # ------------------------------------------------------------ WhatsApp
-@amine.route("/whatsapp", methods=["GET", "POST"])
+# la partie technique : aucun lien n'y mène, on tape l'adresse /admin
+@amine.route("/admin", methods=["GET", "POST"])
 @connecte
 def whatsapp():
     resultats = None

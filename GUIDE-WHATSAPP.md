@@ -31,7 +31,7 @@ Le jeton : **Generate access token** dans API Setup va le plus vite, mais il est
 
 ## 4. Brancher
 
-1. Dans MyPhysio : **Compte**, **Brancher WhatsApp**. La page donne l'URL de rappel et le jeton de vérification.
+1. Dans MyPhysio, ajoutez `/admin` à la fin de l'adresse. La page donne l'URL de rappel et le jeton de vérification.
 2. Chez Meta, **Configuration** : collez les deux, validez, puis abonnez-vous à **messages**.
 3. Revenez dans MyPhysio : un code PIN de 6 chiffres, puis **Vérifier et activer**. Si seule l'activation du numéro d'essai est refusée, continuez.
 4. Chez Meta, App settings, Basic : icône `pour-meta/icone-1024.png`, confidentialité `https://votre-adresse/confidentialite`, suppression `https://votre-adresse/suppression`. Puis **Publish**.
